@@ -1,6 +1,6 @@
 # Wiretap Channel
 
-**Shannon · Wyner · Maurer · information-theoretic secrecy**
+**The science of unconditional secrecy · Shannon · Wyner · Maurer · quantum key distribution**
 
 Browser-based information-theoretic secrecy — Shannon’s one-time pad, Wyner’s wiretap code and Maurer’s key from shared noise side by side, with exact posteriors, Reed–Muller coset leakage, Cascade and privacy amplification, and a better antenna that leaks the secret while every check passes.
 
@@ -19,11 +19,11 @@ What is real: every number in exhibits 01–05, computed exactly or by seeded si
 ## Exhibits
 
 1. **Shannon: perfect secrecy** — prior and posterior tables as exact fractions; break it by reusing the key.
-2. **Wyner: the noisier channel** — Bob's, Eve's and the secrecy capacity, with a chart.
+2. **Wyner: the noisier channel** — Bob's, Eve's and the secrecy capacity, with a chart against Eve's noise and a map over both noise levels, zero on and below the diagonal.
 3. **Coset codes: what Eve sees** — the exact leakage profile over all 256 erasure patterns, the worst case when Eve picks μ positions, and one live transmission.
-4. **Maurer: a key from shared noise** — exact odds for each block length and a 2,000,000-bit run.
-5. **Reconcile and amplify** — Cascade, the min-entropy account and a Toeplitz hash to a shared key.
-6. **What each guarantee rests on** — the four foundations, the negative-claim fixture and simulated BB84 interception.
+4. **Maurer: a key from shared noise** — exact odds for each block length, one block stepped through bit by bit (accepted or rejected), and a 2,000,000-bit run.
+5. **Reconcile and amplify** — Cascade, an entropy budget (Cascade parities, check parities, security margin, key) with an adjustable security parameter, and a Toeplitz hash to a shared key. The page states the secrecy metric (statistical distance 2^−s given Eve's whole view) separately from agreement (the 2^−k subset check).
+6. **What each guarantee rests on** — the four foundations, the negative-claim fixture (featured from the hero) and simulated BB84 interception, judged against the Shor–Preskill threshold: “error threshold exceeded — abort”, since Alice and Bob cannot tell Eve's errors from noise.
 7. **Challenge** — play Eve in Python: recover the secret from your noisy view of three codes.
 
 ## When to Use It
@@ -69,7 +69,7 @@ npm run test:student-mutations
 - **Native Python kit: 15 tests** — the same codes, encoder and game; shared fixtures; the worked program at the exact optimum; an oracle that offers `observe` and nothing else, in a separate process; caught misuse; answers sent as on the page; async programs; the 4-second limit; the `run_game.py` command.
 - **Claims suite (Playwright): 25 tests** — ten displayed-claim tests that re-derive the page's numbers independently (posteriors by integer counting, capacities from the entropy function, leakage by enumerating codewords, Maurer's odds by summing every pattern), the reading section, and the Challenge's identity, exact-optimum runs, fail-closed paths, lifecycle, sharing and accessibility states.
 - **Maintenance controls: 12 tests** on the workflow, pinning and provenance, run before every build.
-- **Mutation ledgers: 24 of 24 killed** — 12 in `scripts/mutate.mjs` (the short key, leakage rank, encoder randomness, both capacity formulas, Eve's decoder, Cascade's parity charge, the security margin, BB84 disturbance, both §4.1d bites and an accessibility bite) and 12 in `mutations/check-student-challenge.mjs` (scorer, last bit, erasures, secret in the view, one call, arguments, sticky failure, answer shape, scoring once, randomness source, coset member, secret bias). Evidence in `mutations/observed.json` and `docs/evidence/student-challenge-mutations.json`.
+- **Mutation ledgers: 27 of 27 killed** — 15 in `scripts/mutate.mjs` (the short key, leakage rank, encoder randomness, both capacity formulas, Eve's decoder, Cascade's parity charge, the security margin, BB84 disturbance, both §4.1d bites, an accessibility bite, the check parities in the entropy budget, the BB84 abort threshold and the secrecy map's diagonal) and 12 in `mutations/check-student-challenge.mjs` (scorer, last bit, erasures, secret in the view, one call, arguments, sticky failure, answer shape, scoring once, randomness source, coset member, secret bias). Evidence in `mutations/observed.json` and `docs/evidence/student-challenge-mutations.json`.
 - **Accessibility gate: 4 full-drive tests**, plus the Challenge state tests — axe-core WCAG 2.1 A/AA, arithmetic and non-text contrast, reflow at 380px, scroll-region and focus oracles over every driven state in dark and light. Zero violations.
 
 ## Claim-to-evidence table
@@ -108,7 +108,7 @@ The research papers and specifications behind this lab: where each construction 
 - **Information reconciliation (Cascade).** Gilles Brassard and Louis Salvail, “Secret-Key Reconciliation by Public Discussion,” Advances in Cryptology — EUROCRYPT ’93, LNCS 765, 1994, pp. 410–423. [doi:10.1007/3-540-48285-7_35](https://doi.org/10.1007/3-540-48285-7_35). Reconcile and amplify: Section 7.1 describes Cascade: Alice sends the parity of each block, Bob finds one error in each block that disagrees by binary search, and from the second pass on the positions are shuffled at random and the blocks doubled, so that each correction exposes an error in an earlier pass. Every parity sent is public, so the exhibit subtracts each one from what remains secret.
 - **Privacy amplification.** Charles H. Bennett, Gilles Brassard, Claude Crépeau and Ueli M. Maurer, “Generalized Privacy Amplification,” IEEE Transactions on Information Theory 41(6), 1995, pp. 1915–1923. [doi:10.1109/18.476316](https://doi.org/10.1109/18.476316). Reconcile and amplify: Privacy amplification by universal hashing: a hash chosen at random and announced in public turns a string Eve knows partly into a shorter one she knows almost nothing about. The theorem is stated in collision entropy, which is never smaller than the min-entropy the exhibit charges, so the exhibit’s key length is the more cautious one.
 - **Origin of quantum key distribution (BB84).** Charles H. Bennett and Gilles Brassard, “Quantum Cryptography: Public Key Distribution and Coin Tossing,” Theoretical Computer Science 560, 2014, pp. 7–11 (reprint of the 1984 Bangalore proceedings paper). [doi:10.1016/j.tcs.2014.05.025](https://doi.org/10.1016/j.tcs.2014.05.025). What each guarantee rests on: Quantum key distribution with polarized photons: an eavesdropper who measures disturbs the transmission and can be detected. The exhibit simulates only the intercept-resend attack, which disturbs a quarter of the sifted bits Eve touches.
-- **Security proof for BB84.** Peter W. Shor and John Preskill, “Simple Proof of Security of the BB84 Quantum Key Distribution Protocol,” Physical Review Letters 85(2), 2000, pp. 441–444. [doi:10.1103/PhysRevLett.85.441](https://doi.org/10.1103/PhysRevLett.85.441). What each guarantee rests on: Proves BB84 secure using Calderbank–Shor–Steane codes, without quantum computation by the users. The proof gives a key when the bit and phase error rates are both below 11%, which is the tolerance this exhibit uses.
+- **Security proof for BB84.** Peter W. Shor and John Preskill, “Simple Proof of Security of the BB84 Quantum Key Distribution Protocol,” Physical Review Letters 85(2), 2000, pp. 441–444. [doi:10.1103/PhysRevLett.85.441](https://doi.org/10.1103/PhysRevLett.85.441). What each guarantee rests on: Proves BB84 secure using Calderbank–Shor–Steane codes, without quantum computation by the users. In the asymptotic limit the proof gives key at rate 1 − 2h(e), positive when the bit and phase error rates are both below about 11%, where that rate reaches zero; the exhibit aborts at or above that point.
 
 <!-- END GENERATED FURTHER READING -->
 
@@ -117,6 +117,7 @@ The research papers and specifications behind this lab: where each construction 
 <!-- BEGIN GENERATED RELATED DEMOS -->
 
 - [BB84](https://systemslibrarian.github.io/crypto-lab-bb84/)
+- [Quantum Link](https://systemslibrarian.github.io/crypto-lab-quantum-link/)
 - [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/)
 - [E91](https://systemslibrarian.github.io/crypto-lab-e91/)
 - [Drift Key](https://systemslibrarian.github.io/crypto-lab-drift-key/)

@@ -596,3 +596,42 @@ dl.readout dd { margin: 0; }
 @media (max-width: 560px) { dl.readout { grid-template-columns: 1fr; gap: .1rem; } dl.readout dd { margin-bottom: .45rem; } }
 .compare-table caption { caption-side: top; text-align: left; padding: .5rem .6rem; color: var(--text-dim); white-space: normal; }
 .compare-table th, .compare-table td { padding: .3rem .55rem; }
+
+/* ---------- hero: four routes and the featured experiment ---------- */
+.routes { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .5rem; }
+.route { display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; width: 100%; height: 100%; box-sizing: border-box; text-align: left; padding: .6rem .75rem; border: 1px solid var(--control-border); border-radius: var(--radius); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.route:hover { border-color: var(--accent-text); }
+.route:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.route-num { font-family: var(--mono); font-size: .78rem; color: var(--accent-text); }
+.route-name { font-weight: 600; }
+.route-price { font-size: .88rem; color: var(--text-dim); }
+.featured { margin: .6rem 0 0; }
+.route-featured { font-weight: 600; border-color: var(--accent-text); }
+
+/* ---------- Wyner: the secrecy-capacity map ---------- */
+.range-pair { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.range { accent-color: var(--accent-text); width: min(100%, 14rem); }
+#wy-map { max-width: 420px; }
+.chart .map-cell { fill: var(--accent); }
+.chart .hatch { stroke: var(--text-dim); stroke-width: 1.2; }
+.chart .map-zero { opacity: .55; }
+.chart .map-frame { stroke: var(--control-border); stroke-width: 1.5; }
+.chart .map-region { fill: var(--text); font-weight: 700; font-size: 13px; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.chart .map-marker { fill: var(--surface); stroke: var(--text); stroke-width: 3; }
+
+/* ---------- Maurer: one block, step by step ---------- */
+.stage-list { margin: .5rem 0 1rem; padding-left: 1.4rem; line-height: 1.55; }
+.stage-list li { margin: .2rem 0; }
+.compare-table td.bit { font-family: var(--mono); text-align: center; }
+
+/* ---------- Reconcile and amplify: the entropy budget ---------- */
+.budget { margin: 1rem 0; max-width: 640px; }
+.budget figcaption { font-weight: 600; margin-bottom: .35rem; }
+.budget-bar { height: auto; }
+.seg-cascade { fill: var(--text-dim); background: var(--text-dim); }
+.seg-check { fill: var(--control-border); background: var(--control-border); }
+.seg-margin { fill: var(--border); background: var(--border); }
+.seg-key { fill: var(--accent); background: var(--accent); }
+.budget-legend { margin: .4rem 0 0; }
+.budget-legend li { display: flex; align-items: center; gap: .45rem; margin: .15rem 0; }
+.swatch { display: inline-block; width: .9rem; height: .9rem; border: 1px solid var(--text-dim); border-radius: 2px; flex: none; }

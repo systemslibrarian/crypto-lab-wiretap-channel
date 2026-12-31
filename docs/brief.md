@@ -8,7 +8,7 @@ Kimi and ChatGPT reviews folded in), and built in the same session against
 |---|---|
 | Repo | `crypto-lab-wiretap-channel` |
 | Short name (H1) | Wiretap Channel |
-| Subtitle | Shannon · Wyner · Maurer · information-theoretic secrecy |
+| Subtitle | The science of unconditional secrecy · Shannon · Wyner · Maurer · quantum key distribution |
 | One-liner | Secrecy with no computational assumption — a key as long as the message, an eavesdropper on a noisier line, or shared noise turned into a key — and the one assumption each rests on. |
 | Concept to teach | Information-theoretic secrecy is real and provable, and each route to it pays with something: key length (Shannon), a channel advantage (Wyner), or public discussion over an authenticated channel (Maurer). None of them can check its own assumption about Eve from the inside. |
 | Primitives / spec | Exact rational posteriors (BigInt); GF(2) linear algebra; coset coding with the identity, parity and Reed–Muller [8,4,4] codes; BEC/BSC capacities; Maurer's repetition-code advantage distillation with exact maximum-likelihood odds; Cascade (Brassard–Salvail) with backtracking; Toeplitz universal hashing and the leftover-hash length rule; simulated BB84 intercept-resend statistics. |

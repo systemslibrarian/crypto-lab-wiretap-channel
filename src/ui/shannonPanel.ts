@@ -108,6 +108,7 @@ export function renderShannonPanel(root: HTMLElement): void {
     panelIntro(
       'Shannon: perfect secrecy from a shared key',
       'Claude Shannon (1949) asked what it would mean for a ciphertext to tell an eavesdropper nothing at all. His answer: after seeing the ciphertext, her belief about each possible message must be exactly what it was before. He proved the one-time pad achieves this, and that nothing cheaper can: the key must be at least as long as the message, uniform, and never reused.',
+      'In entropy terms: perfect secrecy together with correct decryption forces H(K) ≥ H(M) — the key must carry at least as much uncertainty as the message — and there must be at least as many keys as possible messages. The pad meets both bounds exactly when its key is uniform and as long as the message.',
       'Here every message is 3 bits, so the whole table fits on screen and every probability is an exact fraction, computed by listing every key.',
     ),
     h(
@@ -123,6 +124,15 @@ export function renderShannonPanel(root: HTMLElement): void {
     h('div', { class: 'action-row' }, reuseBtn),
     reuseOut,
     note('caveat', 'Perfect secrecy says nothing about integrity: an attacker who flips a ciphertext bit flips the same message bit, and the pad cannot notice.'),
+    h(
+      'p',
+      { class: 'help', id: 'sh-more' },
+      'Elsewhere: ',
+      h('a', { href: 'https://shannonpad.app/model/' }, 'ShannonPad’s model'),
+      ' runs the pad byte by byte, and the Cipher Museum’s ',
+      h('a', { href: 'https://ciphermuseum.com/ciphers/venona.html' }, 'Venona exhibit'),
+      ' tells how reused Soviet pad pages were read — this exhibit’s key-reuse break, in history.',
+    ),
   );
   renderTable();
 }

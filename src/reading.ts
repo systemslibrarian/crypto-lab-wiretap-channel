@@ -86,7 +86,7 @@ export const EXHIBIT_NOTES = {
   ],
   'panel-limits': [
     { paper: BB84, why: 'Quantum key distribution with polarized photons: an eavesdropper who measures disturbs the transmission and can be detected. The exhibit simulates only the intercept-resend attack, which disturbs a quarter of the sifted bits Eve touches.' },
-    { paper: SHOR_PRESKILL, why: 'Proves BB84 secure using Calderbank–Shor–Steane codes, without quantum computation by the users. The proof gives a key when the bit and phase error rates are both below 11%, which is the tolerance this exhibit uses.' },
+    { paper: SHOR_PRESKILL, why: 'Proves BB84 secure using Calderbank–Shor–Steane codes, without quantum computation by the users. In the asymptotic limit the proof gives key at rate 1 − 2h(e), positive when the bit and phase error rates are both below about 11%, where that rate reaches zero; the exhibit aborts at or above that point.' },
   ],
   challenge: [
     { paper: WIRETAP_II, why: 'Section 4 shows that, given the data and the positions Eve reads, the bits she does not read are the solutions of a linear system, all equally likely. Counting them gives Eve’s remaining uncertainty; the Challenge’s predicted success rates use the same count, written as |E| − rank(G_E) bits learned.' },

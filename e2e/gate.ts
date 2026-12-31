@@ -693,6 +693,12 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await openTab(page, /Maurer: a key from shared noise/, '#panel-maurer');
   await expect(page.locator('#mu-table')).toBeVisible();
   await scanAt('Maurer: exact odds table');
+  await page.locator('#mu-step-accept').click();
+  await expect(page.locator('#mu-step-out .verdict[data-verdict="accepted"]')).toHaveCount(1);
+  await scanAt('Maurer: one accepted block, step by step');
+  await page.locator('#mu-step-reject').click();
+  await expect(page.locator('#mu-step-out .verdict[data-verdict="rejected"]')).toHaveCount(1);
+  await scanAt('Maurer: one rejected block');
   await page.locator('#mu-run-btn').click();
   await expect(page.locator('#mu-run .verdict[data-verdict="bob-ahead"]')).toHaveCount(1, { timeout: 60_000 });
   await scanAt('Maurer: a run on 2,000,000 bits, Bob ahead');
@@ -703,7 +709,13 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await openTab(page, /Reconcile and amplify/, '#panel-amplify');
   await page.locator('#am-run').click();
   await expect(page.locator('#am-out .verdict[data-verdict="key"]')).toHaveCount(1, { timeout: 60_000 });
-  await scanAt('Amplify: Cascade and Toeplitz, a shared key');
+  await scanAt('Amplify: Cascade and Toeplitz, a shared key, the entropy budget');
+  await page.locator('#am-margin').fill('x');
+  await page.locator('#am-margin').dispatchEvent('input');
+  await expect(page.locator('#am-out .verdict[data-verdict="refused"]')).toHaveCount(1);
+  await scanAt('Amplify: invalid margin refused');
+  await page.locator('#am-margin').fill('20');
+  await page.locator('#am-margin').dispatchEvent('input');
 
   // ── What each guarantee rests on ────────────────────────────────────────
   await openTab(page, /What each guarantee rests on/, '#panel-limits');
@@ -712,8 +724,8 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(page.locator('#li-fixture-out .verdict[data-verdict="delivered-and-leaked"]')).toHaveCount(1);
   await scanAt('Limits: the negative-claim fixture');
   await page.locator('#li-qkd-run').click();
-  await expect(page.locator('#li-qkd-out .verdict[data-verdict="detected"]')).toHaveCount(1);
-  await scanAt('Limits: BB84 interception detected');
+  await expect(page.locator('#li-qkd-out .verdict[data-verdict="abort"]')).toHaveCount(1);
+  await scanAt('Limits: BB84 error threshold exceeded, abort');
   await page.locator('#li-actual').fill('x');
   await page.locator('#li-actual').dispatchEvent('input');
   await expect(page.locator('#li-fixture-out .evidence-retired')).toHaveCount(1);

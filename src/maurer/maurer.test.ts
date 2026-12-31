@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { advantageFrom, distillationOdds, runDistillation, type Channels } from './satellite';
+import { advantageFrom, distillationOdds, runDistillation, traceBlock, type Channels } from './satellite';
 import { reconcile, type B } from './reconcile';
-import { minEntropy, outputLength, toeplitzHash, toeplitzSeed } from './amplify';
-import { expectedQber, runBb84 } from '../quantum/bb84';
+import { entropyBudget, minEntropy, outputLength, toeplitzHash, toeplitzSeed } from './amplify';
+import { expectedQber, runBb84, SHOR_PRESKILL_QBER } from '../quantum/bb84';
+import { h2 } from '../wiretap/capacity';
 import { seeded } from '../testing/seeded';
 import { wilson } from '../rng';
 
@@ -78,6 +79,25 @@ describe('Maurer: advantage distillation odds', () => {
     expect(o4.bobError).toBeLessThan(o4.eveError);
   });
 
+  it('one traced block draws exactly what the protocol run draws, and its accept rule and views are consistent', () => {
+    for (let seed = 1; seed <= 40; seed++) {
+      const t = traceBlock(PAGE, 4, seeded(seed));
+      const run = runDistillation(PAGE, 4, 4, seeded(seed));
+      expect(run.accepted).toBe(t.accepted ? 1 : 0);
+      if (t.accepted) {
+        expect(run.alice[0]).toBe(t.v);
+        expect(run.bob[0]).toBe(t.bobV);
+        expect(run.eve[0]).toBe(t.eveGuess);
+      }
+      t.c.forEach((c, i) => {
+        expect(c).toBe(t.x[i] ^ t.v);
+        expect(t.bobView[i]).toBe(t.y[i] ^ c);
+        expect(t.eveView[i]).toBe(t.z[i] ^ c);
+      });
+      expect(t.accepted).toBe(t.bobView.every((b) => b === t.bobView[0]));
+    }
+  });
+
   it('a seeded run lands inside the 95% interval of the exact odds', () => {
     const N = 4;
     const o = distillationOdds(PAGE, N);
@@ -141,9 +161,29 @@ describe('Reconciliation and privacy amplification', () => {
     expect(outputLength(80.7, 20)).toBe(40);
     expect(outputLength(30, 20)).toBe(0);
   });
+
+  it('the entropy budget adds up: start = Cascade + check + margin + key, and the key is outputLength', () => {
+    for (const [bits, e, c, k, s] of [[5000, 0.3, 900, 32, 20], [5000, 0.3, 900, 32, 64], [200, 0.1, 150, 32, 20], [1000, 0.5, 0, 0, 8]] as const) {
+      const b = entropyBudget(bits, e, c, k, s);
+      expect(b.start).toBeCloseTo(minEntropy(bits, e, 0), 9);
+      expect(b.hmin).toBeCloseTo(minEntropy(bits, e, c + k), 9);
+      expect(b.key).toBe(outputLength(b.hmin, s));
+      expect(b.margin).toBeGreaterThanOrEqual(Math.min(b.hmin, 2 * s) - 1e-9);
+      if (b.hmin > 0) expect(b.cascade + b.check + b.margin + b.key).toBeCloseTo(b.start, 9);
+    }
+    // A bigger margin never gives a longer key; too little entropy gives none.
+    expect(entropyBudget(5000, 0.3, 900, 32, 64).key).toBeLessThan(entropyBudget(5000, 0.3, 900, 32, 20).key);
+    expect(entropyBudget(200, 0.1, 150, 32, 20).key).toBe(0);
+  });
 });
 
 describe('BB84 statistics (simulated, labelled as such on the page)', () => {
+  it('the abort threshold is the Shor–Preskill root of 1 - 2 h(e) = 0', () => {
+    expect(1 - 2 * h2(SHOR_PRESKILL_QBER)).toBeCloseTo(0, 6);
+    expect(1 - 2 * h2(SHOR_PRESKILL_QBER - 1e-4)).toBeGreaterThan(0);
+    expect(1 - 2 * h2(SHOR_PRESKILL_QBER + 1e-4)).toBeLessThan(0);
+  });
+
   it('no eavesdropper: no errors on the sifted bits', () => {
     const r = runBb84(4000, 0, seeded(1));
     expect(r.errors).toBe(0);

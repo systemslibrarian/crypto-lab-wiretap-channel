@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-31T09:23:18.254Z",
-  "baselineBundle": "141849c3d5a1bedbe7be63ee922fbfcb",
+  "ranAt": "2026-12-31T10:25:05.363Z",
+  "baselineBundle": "ce35f2b66792c664e7f82546073f5d14",
   "restoredBundleMatches": true,
-  "killed": 12,
-  "total": 12,
+  "killed": 15,
+  "total": 15,
   "records": [
     {
       "id": "M01",
@@ -58,7 +58,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:74:3 › displayed claims › Wyner: the secrecy capacity is the difference of the two capacities, and zero when Eve hears better (5.5s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:74:3 › displayed claims › Wyner: the secrecy capacity is the difference of the two capacities, and zero when Eve hears better (5.7s)"
     },
     {
       "id": "M06",
@@ -113,7 +113,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:184:3 › displayed claims › the negative claim: Bob decodes, the design check passes, and the secret leaks through a better channel (5.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:184:3 › displayed claims › the negative claim: Bob decodes, the design check passes, and the secret leaks through a better channel (5.5s)"
     },
     {
       "id": "M11",
@@ -124,7 +124,40 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:184:3 › displayed claims › the negative claim: Bob decodes, the design check passes, and the secret leaks through a better channel (5.5s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:184:3 › displayed claims › the negative claim: Bob decodes, the design check passes, and the secret leaks through a better channel (5.6s)"
+    },
+    {
+      "id": "M13",
+      "what": "entropy budget forgets the final check: its 32 public parities are not charged",
+      "file": "src/maurer/amplify.ts",
+      "owner": "npx vitest run -t \"the entropy budget adds up\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/maurer/maurer.test.ts > Reconciliation and privacy amplification > the entropy budget adds up: start = Cascade + check + margin + key, and the key is outputLength"
+    },
+    {
+      "id": "M14",
+      "what": "BB84 abort threshold moved from Shor–Preskill to 25%: full interception no longer aborts",
+      "file": "src/ui/limitsPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"BB84 intercept-resend: full interception gives an error rate near f / 4 = 25%\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:211:3 › displayed claims › BB84 intercept-resend: full interception gives an error rate near f / 4 = 25%, above the Shor–Preskill threshold (5.6s)"
+    },
+    {
+      "id": "M15",
+      "what": "secrecy map: the diagonal counted as positive (Eve as noisy as Bob read as an advantage)",
+      "file": "src/ui/wynerPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"Wyner map: the zero region is exactly on and below the diagonal\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:246:3 › displayed claims › Wyner map: the zero region is exactly on and below the diagonal, and the sliders drive the same numbers (5.5s)"
     },
     {
       "id": "M12",
@@ -135,7 +168,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:26:3 › no WCAG A/AA violations in dark theme (1.5s)"
+      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:26:3 › no WCAG A/AA violations in dark theme (1.6s)"
     }
   ]
 }

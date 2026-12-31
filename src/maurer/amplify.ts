@@ -52,3 +52,30 @@ export function minEntropy(bits: number, eveError: number, leakedParities: numbe
 export function outputLength(minEnt: number, securityBits: number): number {
   return Math.max(0, Math.floor(minEnt - 2 * securityBits));
 }
+
+/**
+ * The entropy budget the page draws, from the same numbers that size the key.
+ * Eve starts with `start` bits of min-entropy about the distilled string; each
+ * public parity (Cascade's and the final check's) can lower it by one bit; the
+ * leftover hash lemma then needs a margin of 2s bits for a key within 2^-s of
+ * uniform. `margin` is what the margin actually takes (it includes the floor
+ * remainder, and all of what is left when there is too little for a key).
+ */
+export interface EntropyBudget {
+  readonly start: number;
+  readonly cascade: number;
+  readonly check: number;
+  readonly hmin: number;
+  readonly margin: number;
+  readonly key: number;
+}
+
+export function entropyBudget(bits: number, eveError: number, cascadeParities: number, checkParities: number, securityBits: number): EntropyBudget {
+  const start = minEntropy(bits, eveError, 0);
+  const hmin = minEntropy(bits, eveError, cascadeParities + checkParities);
+  const key = outputLength(hmin, securityBits);
+  return { start, cascade: cascadeParities, check: checkParities, hmin, margin: hmin - key, key };
+}
+
+/** The range the page lets the reader choose the security parameter s from. */
+export const MARGIN_RANGE = { min: 8, max: 64, initial: 20 } as const;

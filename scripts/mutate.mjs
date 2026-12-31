@@ -111,6 +111,27 @@ export const MUTATIONS = [
     owner: CLAIM('the negative claim: Bob decodes, the design check passes'),
   },
   {
+    id: 'M13', what: 'entropy budget forgets the final check: its 32 public parities are not charged',
+    file: 'src/maurer/amplify.ts',
+    anchor: '  const hmin = minEntropy(bits, eveError, cascadeParities + checkParities);',
+    replace: '  const hmin = minEntropy(bits, eveError, cascadeParities);',
+    owner: UNIT('the entropy budget adds up'),
+  },
+  {
+    id: 'M14', what: 'BB84 abort threshold moved from Shor–Preskill to 25%: full interception no longer aborts',
+    file: 'src/ui/limitsPanel.ts',
+    anchor: '    const alarm = r.qber >= SHOR_PRESKILL_QBER;',
+    replace: '    const alarm = r.qber >= 0.3;',
+    owner: CLAIM('BB84 intercept-resend: full interception gives an error rate near f / 4 = 25%'),
+  },
+  {
+    id: 'M15', what: 'secrecy map: the diagonal counted as positive (Eve as noisy as Bob read as an advantage)',
+    file: 'src/ui/wynerPanel.ts',
+    anchor: "  return eve > bob ? 'above' : eve === bob ? 'on' : 'below';",
+    replace: "  return eve >= bob ? 'above' : 'below';",
+    owner: CLAIM('Wyner map: the zero region is exactly on and below the diagonal'),
+  },
+  {
     id: 'M12', what: 'gate bite: muted text token darkened below 4.5:1',
     file: 'src/style.css',
     anchor: '--text-dim: #b3bdc8;',

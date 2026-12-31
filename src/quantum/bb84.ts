@@ -24,6 +24,13 @@ export interface Bb84Run {
   readonly qber: number;
 }
 
+/**
+ * The Shor–Preskill threshold: one-way post-processing yields key at rate
+ * 1 - 2 h(e) in the asymptotic limit, positive exactly when h(e) < 1/2, that is
+ * e < 0.1100279... The page aborts at or above this value.
+ */
+export const SHOR_PRESKILL_QBER = 0.1100279;
+
 export const expectedQber = (interceptFraction: number): number => interceptFraction / 4;
 
 export function runBb84(photons: number, interceptFraction: number, rng: Rng): Bb84Run {

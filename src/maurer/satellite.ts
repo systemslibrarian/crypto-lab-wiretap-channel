@@ -161,3 +161,57 @@ export function runDistillation(ch: Channels, N: number, bits: number, rng: Rng)
   const eveErrors = alice.reduce<number>((n, v, i) => n + (v !== eve[i] ? 1 : 0), 0);
   return { blocks, accepted: alice.length, alice, bob, eve, bobErrors, eveErrors, rawBits, rawBobErrors, rawEveErrors };
 }
+
+/** One block of the protocol, every bit visible: the step-by-step view on the page. */
+export interface BlockTrace {
+  readonly N: number;
+  /** The satellite's bits R_i. */
+  readonly source: B[];
+  /** What Alice, Bob and Eve received. */
+  readonly x: B[];
+  readonly y: B[];
+  readonly z: B[];
+  /** Alice's secret bit V for this block. */
+  readonly v: B;
+  /** The public announcement C_i = X_i XOR V. */
+  readonly c: B[];
+  /** Bob's Y_i XOR C_i: all equal means accept. */
+  readonly bobView: B[];
+  /** Eve's Z_i XOR C_i, and how many of them are 1. */
+  readonly eveView: B[];
+  readonly eveOnes: number;
+  readonly accepted: boolean;
+  /** Bob's V' (meaningful only when accepted). */
+  readonly bobV: B;
+  /** Eve's maximum-likelihood guess at V from her count of ones. */
+  readonly eveGuess: B;
+}
+
+/**
+ * Draw one block exactly as runDistillation draws it (same order of random
+ * draws), and keep every intermediate bit.
+ */
+export function traceBlock(ch: Channels, N: number, rng: Rng): BlockTrace {
+  const odds = distillationOdds(ch, N);
+  const v = coin(rng);
+  const source: B[] = [];
+  const x: B[] = [];
+  const y: B[] = [];
+  const z: B[] = [];
+  const c: B[] = [];
+  const bobView: B[] = [];
+  const eveView: B[] = [];
+  for (let i = 0; i < N; i++) {
+    const r = coin(rng);
+    source.push(r);
+    x.push((r ^ flip(rng, ch.epsA)) as B);
+    y.push((r ^ flip(rng, ch.epsB)) as B);
+    z.push((r ^ flip(rng, ch.epsE)) as B);
+    c.push((x[i] ^ v) as B);
+    bobView.push((y[i] ^ c[i]) as B);
+    eveView.push((z[i] ^ c[i]) as B);
+  }
+  const eveOnes = eveView.reduce<number>((n, b) => n + b, 0);
+  const accepted = bobView.every((b) => b === bobView[0]);
+  return { N, source, x, y, z, v, c, bobView, eveView, eveOnes, accepted, bobV: bobView[0], eveGuess: odds.eveGuess[eveOnes] };
+}

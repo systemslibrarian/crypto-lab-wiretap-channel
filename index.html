@@ -158,12 +158,21 @@
       <div class="cl-hero">
         <div class="cl-hero-main">
           <h1 class="cl-hero-title">Wiretap Channel</h1>
-          <p class="cl-hero-sub">Shannon · Wyner · Maurer · information-theoretic secrecy</p>
+          <p class="cl-hero-sub">The science of unconditional secrecy · Shannon · Wyner · Maurer · quantum key distribution</p>
           <p class="cl-hero-desc">
-            Computes Shannon’s perfect secrecy exactly for a small message space, plots Wyner’s secrecy
-            capacity, codes a secret so an eavesdropper on a noisier line learns nothing, and turns noise
-            that Eve hears better than Bob into a shared key with Maurer’s protocol, Cascade and privacy
-            amplification.
+            Can Alice and Bob talk secretly while Eve listens with unlimited computing power? Four routes say
+            yes, and each one charges a price. Every probability, capacity and key length on this page is
+            computed, not drawn by hand. “Unconditional” means no limit on Eve’s computing — each route still
+            rests on assumptions about keys, channels, authentication and the protocol, listed in exhibit 06.
+          </p>
+          <ul class="routes" aria-label="Four routes to secrecy">
+            <li><button class="route" type="button" data-goto="shannon"><span class="route-num" aria-hidden="true">01</span> <span class="route-name">A shared key — Shannon</span> <span class="route-price">Price: a key as long as the message, used once</span></button></li>
+            <li><button class="route" type="button" data-goto="wyner"><span class="route-num" aria-hidden="true">02</span> <span class="route-name">A noisier line — Wyner</span> <span class="route-price">Price: an Eve who hears worse than Bob</span></button></li>
+            <li><button class="route" type="button" data-goto="maurer" data-target="mu-step-title"><span class="route-num" aria-hidden="true">04</span> <span class="route-name">Shared noise and public talk — Maurer</span> <span class="route-price">Price: discarded bits and an authenticated channel</span></button></li>
+            <li><button class="route" type="button" data-goto="limits" data-target="li-qkd-title"><span class="route-num" aria-hidden="true">06</span> <span class="route-name">Disturbance — quantum key distribution</span> <span class="route-price">Price: single photons and an error rate to measure</span></button></li>
+          </ul>
+          <p class="featured">
+            <button class="route route-featured" type="button" data-goto="limits" data-target="li-fixture-title">Featured experiment: give Eve a better antenna — Bob decodes, every check passes, and the secret leaks →</button>
           </p>
         </div>
         <aside class="cl-hero-why" aria-label="Why it matters">
@@ -213,7 +222,7 @@
       <li><strong>Information reconciliation (Cascade).</strong> Gilles Brassard and Louis Salvail, “Secret-Key Reconciliation by Public Discussion,” Advances in Cryptology — EUROCRYPT ’93, LNCS 765, 1994, pp. 410–423. <a href="https://doi.org/10.1007/3-540-48285-7_35" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-48285-7_35</a>. Reconcile and amplify: Section 7.1 describes Cascade: Alice sends the parity of each block, Bob finds one error in each block that disagrees by binary search, and from the second pass on the positions are shuffled at random and the blocks doubled, so that each correction exposes an error in an earlier pass. Every parity sent is public, so the exhibit subtracts each one from what remains secret.</li>
       <li><strong>Privacy amplification.</strong> Charles H. Bennett, Gilles Brassard, Claude Crépeau and Ueli M. Maurer, “Generalized Privacy Amplification,” IEEE Transactions on Information Theory 41(6), 1995, pp. 1915–1923. <a href="https://doi.org/10.1109/18.476316" target="_blank" rel="noopener noreferrer">doi:10.1109/18.476316</a>. Reconcile and amplify: Privacy amplification by universal hashing: a hash chosen at random and announced in public turns a string Eve knows partly into a shorter one she knows almost nothing about. The theorem is stated in collision entropy, which is never smaller than the min-entropy the exhibit charges, so the exhibit’s key length is the more cautious one.</li>
       <li><strong>Origin of quantum key distribution (BB84).</strong> Charles H. Bennett and Gilles Brassard, “Quantum Cryptography: Public Key Distribution and Coin Tossing,” Theoretical Computer Science 560, 2014, pp. 7–11 (reprint of the 1984 Bangalore proceedings paper). <a href="https://doi.org/10.1016/j.tcs.2014.05.025" target="_blank" rel="noopener noreferrer">doi:10.1016/j.tcs.2014.05.025</a>. What each guarantee rests on: Quantum key distribution with polarized photons: an eavesdropper who measures disturbs the transmission and can be detected. The exhibit simulates only the intercept-resend attack, which disturbs a quarter of the sifted bits Eve touches.</li>
-      <li><strong>Security proof for BB84.</strong> Peter W. Shor and John Preskill, “Simple Proof of Security of the BB84 Quantum Key Distribution Protocol,” Physical Review Letters 85(2), 2000, pp. 441–444. <a href="https://doi.org/10.1103/PhysRevLett.85.441" target="_blank" rel="noopener noreferrer">doi:10.1103/PhysRevLett.85.441</a>. What each guarantee rests on: Proves BB84 secure using Calderbank–Shor–Steane codes, without quantum computation by the users. The proof gives a key when the bit and phase error rates are both below 11%, which is the tolerance this exhibit uses.</li>
+      <li><strong>Security proof for BB84.</strong> Peter W. Shor and John Preskill, “Simple Proof of Security of the BB84 Quantum Key Distribution Protocol,” Physical Review Letters 85(2), 2000, pp. 441–444. <a href="https://doi.org/10.1103/PhysRevLett.85.441" target="_blank" rel="noopener noreferrer">doi:10.1103/PhysRevLett.85.441</a>. What each guarantee rests on: Proves BB84 secure using Calderbank–Shor–Steane codes, without quantum computation by the users. In the asymptotic limit the proof gives key at rate 1 − 2h(e), positive when the bit and phase error rates are both below about 11%, where that rate reaches zero; the exhibit aborts at or above that point.</li>
     </ul>
   </section>
 
@@ -224,6 +233,7 @@
     <h2 id="related-demos-title">Related demos</h2>
     <ul role="list">
       <li><a href="https://systemslibrarian.github.io/crypto-lab-bb84/">BB84</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-quantum-link/">Quantum Link</a></li>
       <li><a href="https://systemslibrarian.github.io/crypto-lab-otp-vault/">OTP Vault</a></li>
       <li><a href="https://systemslibrarian.github.io/crypto-lab-e91/">E91</a></li>
       <li><a href="https://systemslibrarian.github.io/crypto-lab-drift-key/">Drift Key</a></li>

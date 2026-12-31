@@ -208,17 +208,121 @@ test.describe('displayed claims', () => {
     await expect(claim).toContainText('A wiretap code is secret only relative to the channel it assumes Eve has.');
   });
 
-  test('BB84 intercept-resend: full interception gives an error rate near f / 4 = 25%, above 11%', async ({ page }) => {
+  test('BB84 intercept-resend: full interception gives an error rate near f / 4 = 25%, above the Shor–Preskill threshold', async ({ page }) => {
+    // The threshold, re-derived: the root of 1 − 2 h(e) by bisection.
+    let lo = 0;
+    let hi = 0.5;
+    for (let i = 0; i < 60; i++) {
+      const mid = (lo + hi) / 2;
+      if (1 - 2 * h2(mid) > 0) lo = mid;
+      else hi = mid;
+    }
     await boot(page, 'dark');
     await openTab(page, /What each guarantee rests on/);
     await page.locator('#li-qkd-run').click();
     const q = parseFloat(await field(page, '#li-qkd-out', 'qber').innerText()) / 100;
     expect(Math.abs(q - 0.25)).toBeLessThan(0.02);
-    await expect(page.locator('#li-qkd-out .verdict[data-verdict="detected"]')).toBeVisible();
+    const abort = page.locator('#li-qkd-out .verdict[data-verdict="abort"]');
+    await expect(abort).toBeVisible();
+    await expect(abort).toContainText(pct(lo));
+    // An abort is not a claim that Eve was found: noise and Eve look the same to Alice and Bob.
+    await expect(abort).toContainText('cannot tell whether the errors came from Eve or from ordinary noise');
+    await expect(page.locator('#li-qkd-out')).not.toContainText(/detected/i);
+    await expect(field(page, '#li-qkd-out', 'truth')).toHaveText('Eve intercepted 100.00% of photons');
     await page.locator('#li-f').fill('0');
     await page.locator('#li-qkd-run').click();
     await expect(field(page, '#li-qkd-out', 'qber')).toHaveText('0.00%');
-    await expect(page.locator('#li-qkd-out .verdict[data-verdict="tolerable"]')).toBeVisible();
+    const below = page.locator('#li-qkd-out .verdict[data-verdict="below-threshold"]');
+    await expect(below).toBeVisible();
+    await expect(below).toContainText('asymptotic');
+    await expect(below).toContainText('finite-key analysis');
+    // Just above the threshold, in expectation: f / 4 = 0.12 aborts.
+    await page.locator('#li-f').fill('0.48');
+    await page.locator('#li-qkd-run').click();
+    const q2 = parseFloat(await field(page, '#li-qkd-out', 'qber').innerText()) / 100;
+    await expect(page.locator(`#li-qkd-out .verdict[data-verdict="${q2 >= lo ? 'abort' : 'below-threshold'}"]`)).toBeVisible();
+  });
+
+  test('Wyner map: the zero region is exactly on and below the diagonal, and the sliders drive the same numbers', async ({ page }) => {
+    await boot(page, 'dark');
+    await openTab(page, /Wyner/);
+    // 40 × 40 cells, shaded only where Eve's noise exceeds Bob's at the cell centre: 40 · 39 / 2 of them.
+    await expect(page.locator('#wy-map .map-cell')).toHaveCount(780);
+    await expect(page.locator('#wy-map-text')).toHaveAttribute('data-side', 'above');
+    await expect(page.locator('#wy-map-text')).toContainText((0.45 - 0.1).toFixed(3));
+    await page.locator('#wy-eve').fill('0.1');
+    await expect(page.locator('#wy-map-text')).toHaveAttribute('data-side', 'on');
+    await expect(field(page, '#wy-out', 'cs')).toHaveText('0.000');
+    await page.locator('#wy-eve').fill('0.02');
+    await expect(page.locator('#wy-map-text')).toHaveAttribute('data-side', 'below');
+    await page.locator('#wy-kind').selectOption('flip');
+    await expect(page.locator('#wy-map .map-cell')).toHaveCount(780);
+    // A slider moves the typed value and the capacity with it.
+    await page.locator('#wy-eve-range').fill('0.3');
+    await expect(page.locator('#wy-eve')).toHaveValue('0.30');
+    await expect(field(page, '#wy-out', 'cs')).toHaveText((h2(0.3) - h2(0.05)).toFixed(3));
+    await expect(page.locator('#wy-out .verdict[data-verdict="positive"]')).toContainText('not a property of any one short code');
+  });
+
+  test('Maurer step-through: one block, every bit, and the accept rule applied as stated', async ({ page }) => {
+    await boot(page, 'dark');
+    await openTab(page, /Maurer/);
+    const rowBits = async (key: string): Promise<number[]> => (await page.locator(`#mu-step-table tr[data-row="${key}"] td`).allInnerTexts()).map(Number);
+    for (const want of ['accept', 'reject'] as const) {
+      await page.locator(`#mu-step-${want}`).click();
+      await expect(page.locator(`#mu-step-out .verdict[data-verdict="${want}ed"]`)).toBeVisible();
+      const [r, x, y, z, c, b, e] = await Promise.all(['source', 'x', 'y', 'z', 'c', 'bob', 'eve'].map(rowBits));
+      expect(r).toHaveLength(8);
+      const v = Number(await field(page, '#mu-step-out', 'v').innerText());
+      x.forEach((xi, i) => {
+        expect(c[i]).toBe(xi ^ v);
+        expect(b[i]).toBe(y[i] ^ c[i]);
+        expect(e[i]).toBe(z[i] ^ c[i]);
+      });
+      expect(b.every((bit) => bit === b[0])).toBe(want === 'accept');
+      await expect(field(page, '#mu-step-out', 'eve-ones')).toHaveText(`${e.reduce((n, bit) => n + bit, 0)} of 8`);
+    }
+    await page.locator('#mu-n').fill('6');
+    await expect(page.locator('#mu-step-out .evidence-retired')).toBeVisible();
+  });
+
+  test('Entropy budget: the parts add up to Eve’s starting uncertainty, and each step of s costs exactly two key bits', async ({ page }) => {
+    test.setTimeout(120_000);
+    await boot(page, 'dark');
+    await openTab(page, /Maurer/);
+    await page.locator('#mu-run-btn').click();
+    await page.locator('#mu-next').click();
+    await expect(page.getByRole('tab', { name: /Reconcile and amplify/ })).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#am-run')).toBeFocused();
+    await page.locator('#am-run').click();
+    await expect(page.locator('#am-out .verdict[data-verdict="key"]')).toBeVisible({ timeout: 60_000 });
+    const seg = async (k: string): Promise<number> => parseFloat(await page.locator(`#am-budget [data-seg="${k}"] code`).innerText());
+    const leaked = parseInt(await field(page, '#am-out', 'leaked').innerText(), 10);
+    const hmin = parseFloat(await field(page, '#am-out', 'hmin').innerText());
+    const ell = parseInt(await field(page, '#am-out', 'ell').innerText(), 10);
+    expect((await seg('cascade')) + (await seg('check'))).toBe(leaked);
+    expect(await seg('check')).toBe(32);
+    expect(await seg('key')).toBe(ell);
+    expect(Math.abs((await seg('margin')) + ell - hmin)).toBeLessThan(0.11);
+    await page.locator('#am-margin').fill('30');
+    await expect(field(page, '#am-out', 'ell')).toHaveText(String(ell - 20));
+    await expect(page.locator('#am-out .verdict[data-verdict="key"]')).toContainText('2^−30');
+    await page.locator('#am-margin').fill('x');
+    await expect(page.locator('#am-out .verdict[data-verdict="refused"]')).toBeVisible();
+    await expect(page.locator('#am-metric')).toContainText('statistical distance 2^−s');
+    await expect(page.locator('#am-metric')).toContainText('probability 2^−k');
+  });
+
+  test('Hero routes open their exhibits and put focus there', async ({ page }) => {
+    await boot(page, 'dark');
+    await expect(page.locator('.routes button.route')).toHaveCount(4);
+    await page.getByRole('button', { name: /A noisier line — Wyner/ }).click();
+    await expect(page.getByRole('tab', { name: /Wyner/ })).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#panel-wyner')).toBeFocused();
+    await page.getByRole('button', { name: /Featured experiment: give Eve a better antenna/ }).click();
+    await expect(page.getByRole('tab', { name: /What each guarantee rests on/ })).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#li-fixture-title')).toBeFocused();
+    await expect(page.locator('#li-fixture-title')).toBeInViewport();
   });
 
   test('changing an input retires an old result instead of leaving it next to new numbers', async ({ page }) => {

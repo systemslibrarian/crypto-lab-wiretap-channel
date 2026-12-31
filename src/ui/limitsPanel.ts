@@ -1,6 +1,6 @@
 import { assumptionCheck } from '../wiretap/assumption';
 import { bitString } from '../wiretap/gf2';
-import { expectedQber, runBb84 } from '../quantum/bb84';
+import { expectedQber, runBb84, SHOR_PRESKILL_QBER } from '../quantum/bb84';
 import { DEFAULT_RNG, wilson } from '../rng';
 import { checkRow, control, evidenceRetired, h, note, numberInput, panelIntro, readNumber, verdict } from './dom';
 
@@ -13,7 +13,7 @@ const FOUNDATIONS: readonly [string, string, string, string][] = [
   ['Shannon (one-time pad)', 'A shared secret key: uniform, as long as the message, used once', 'Assumed. Nothing in the ciphertext shows a reused or short key.', 'Exhibit 01: reuse the key'],
   ['Wyner (wiretap code)', 'Eve’s channel is noisier than Bob’s, by a known amount', 'Assumed. Alice and Bob cannot measure Eve’s channel.', 'Below: give Eve a better antenna'],
   ['Maurer (public discussion)', 'Correlated noisy observations, independent channels, and an authenticated public channel', 'Assumed. An Eve who can alter public messages runs the protocol with each side separately.', 'Exhibit 04 threat model'],
-  ['QKD (BB84)', 'Quantum measurement disturbs what it measures, and an authenticated public channel', 'Measured. Eve’s interception raises an error rate Alice and Bob can estimate.', 'Below: intercept photons'],
+  ['QKD (BB84)', 'Quantum measurement disturbs what it measures, and an authenticated public channel', 'Measured. Interception raises an error rate Alice and Bob can estimate. They cannot tell Eve’s errors from noise, so the proof charges every error to Eve.', 'Below: intercept photons'],
 ];
 
 export function renderLimitsPanel(root: HTMLElement): void {
@@ -55,7 +55,8 @@ export function renderLimitsPanel(root: HTMLElement): void {
         { class: 'readout' },
         h('dt', {}, 'Eve’s view this time (? = erased)'), h('dd', {}, h('code', { 'data-field': 'eve' }, r.eve.map((b) => (b === null ? '?' : String(b))).join(''))),
         h('dt', {}, 'Secrets still possible to Eve'), h('dd', {}, h('code', { 'data-field': 'cands' }, String(r.eveCandidates.length)), ' of 16'),
-        h('dt', {}, `Expected leakage at Eve’s REAL erasure ${actual}`), h('dd', {}, h('code', { 'data-field': 'actual' }, r.actualExpectedLeak.toFixed(3)), ' of 4 bits'),
+        h('dt', {}, 'Bits Eve learned this time'), h('dd', {}, h('code', { 'data-field': 'this-time' }, (4 - Math.log2(r.eveCandidates.length)).toFixed(3)), ' of 4 — one transmission; the next may differ'),
+        h('dt', {}, `Expected leakage at Eve’s REAL erasure ${actual}`), h('dd', {}, h('code', { 'data-field': 'actual' }, r.actualExpectedLeak.toFixed(3)), ' of 4 bits, averaged over transmissions'),
       ),
       allGreen && leaked
         ? verdict('alarm', 'DELIVERED — AND LEAKED. Every check Alice and Bob can run passed. Eve’s real channel is better than they assumed, and nothing they measured could show it.')
@@ -83,7 +84,7 @@ export function renderLimitsPanel(root: HTMLElement): void {
     const r = runBb84(20_000, f, DEFAULT_RNG);
     const w = wilson(r.errors, r.sifted);
     qShown = true;
-    const alarm = r.qber > 0.11;
+    const alarm = r.qber >= SHOR_PRESKILL_QBER;
     qOut.replaceChildren(
       h(
         'dl',
@@ -91,13 +92,14 @@ export function renderLimitsPanel(root: HTMLElement): void {
         h('dt', {}, 'Sifted bits (bases matched)'), h('dd', {}, h('code', { 'data-field': 'sifted' }, String(r.sifted))),
         h('dt', {}, 'Error rate Alice and Bob measure'), h('dd', {}, h('code', { 'data-field': 'qber' }, pct(r.qber)), ` (95%: ${pct(w.lo)}–${pct(w.hi)}; expected ${pct(expectedQber(f))} = f / 4)`),
         h('dt', {}, 'Sifted bits Eve knows exactly'), h('dd', {}, h('code', { 'data-field': 'eveknows' }, String(r.eveKnows))),
+        h('dt', {}, 'Ground truth (this page knows it; Alice and Bob do not)'), h('dd', {}, h('code', { 'data-field': 'truth' }, f === 0 ? 'no interception' : `Eve intercepted ${pct(f)} of photons`)),
       ),
       alarm
-        ? verdict('alarm', `EAVESDROPPER DETECTED — an error rate of ${pct(r.qber)} is above the 11% that the Shor–Preskill proof tolerates; Alice and Bob abort.`)
-        : verdict('pass', `ERROR RATE ${pct(r.qber)} — below the 11% the Shor–Preskill proof tolerates, so Alice and Bob can still distil a key, paying for the measured errors in reconciliation and amplification.`),
+        ? verdict('alarm', `ERROR THRESHOLD EXCEEDED — ABORT. The measured error rate, ${pct(r.qber)}, is at or above the ${pct(SHOR_PRESKILL_QBER)} that the Shor–Preskill proof tolerates, so Alice and Bob make no key. They cannot tell whether the errors came from Eve or from ordinary noise; the rule is the same either way.`)
+        : verdict('pass', `BELOW THE THRESHOLD — the measured error rate, ${pct(r.qber)}, is under ${pct(SHOR_PRESKILL_QBER)}. Under the Shor–Preskill proof, which is asymptotic (many signals, one-way error correction and privacy amplification), a key can then be extracted at a positive rate, with every error charged to Eve. A finite run also needs a finite-key analysis: this rate alone does not guarantee a key.`),
       note('caveat', 'Simulated: this browser draws the outcomes quantum mechanics predicts (same basis gives the bit, other basis a fair coin). It has no photons and could not detect a real eavesdropper.'),
     );
-    qOut.querySelector('.verdict')?.setAttribute('data-verdict', alarm ? 'detected' : 'tolerable');
+    qOut.querySelector('.verdict')?.setAttribute('data-verdict', alarm ? 'abort' : 'below-threshold');
   });
 
   root.replaceChildren(
@@ -121,7 +123,7 @@ export function renderLimitsPanel(root: HTMLElement): void {
     h('div', { class: 'controls' }, control('li-assumed', 'Erasure rate Alice and Bob assume for Eve', assumedIn), control('li-actual', 'Eve’s real erasure rate', actualIn, 'Alice and Bob never see this number.')),
     h('div', { class: 'action-row' }, fixBtn),
     fixOut,
-    h('h3', {}, 'The quantum difference: interception shows up'),
+    h('h3', { id: 'li-qkd-title' }, 'The quantum difference: interception shows up'),
     h('p', {}, 'In BB84 Alice sends single photons in one of two bases. If Eve measures a photon in the wrong basis she disturbs it, so interception raises the error rate Alice and Bob measure when they compare a sample. Here Eve intercepts a fraction f of the photons and resends what she measured.'),
     h('div', { class: 'controls' }, control('li-f', 'Fraction of photons Eve intercepts', fIn, 'A number from 0 to 1.')),
     h('div', { class: 'action-row' }, qBtn),
@@ -132,8 +134,9 @@ export function renderLimitsPanel(root: HTMLElement): void {
       { class: 'plain-list', role: 'list' },
       h('li', {}, 'Capacities are asymptotic. The finite codes here are 8 bits long and show the mechanism, not a deployable rate.'),
       h('li', {}, 'Every model here assumes independent channels with known noise. Real radio channels fade, correlate and change.'),
-      h('li', {}, 'Maurer’s protocol and QKD both need an authenticated public channel, which in practice needs a short shared key or a signature.'),
-      h('li', {}, 'The BB84 rows are a classical simulation of measurement statistics, labelled as such; Crypto Lab’s BB84 lab covers the protocol itself.'),
+      h('li', {}, 'Maurer’s protocol and QKD both need an authenticated public channel. Authenticating with a short shared secret key (a Wegman–Carter MAC) keeps the whole guarantee information-theoretic. Authenticating with digital signatures does not: it rests on the signature being unforgeable while the protocol runs.'),
+      h('li', {}, 'Noise by itself creates no secrecy. What matters is how Eve’s information is limited under the stated model: a key she lacks, a line worse than Bob’s, or independent errors that public discussion can exploit. Correlate Eve’s noise with Bob’s, or let her see the source directly, and these guarantees fail.'),
+      h('li', {}, 'The BB84 rows are a classical simulation of measurement statistics, labelled as such. ', h('a', { href: 'https://systemslibrarian.github.io/crypto-lab-quantum-link/' }, 'Quantum Link'), ' runs BB84 end to end, including finite-key sizing.'),
     ),
   );
 }
