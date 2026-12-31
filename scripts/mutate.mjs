@@ -132,6 +132,20 @@ export const MUTATIONS = [
     owner: CLAIM('Wyner map: the zero region is exactly on and below the diagonal'),
   },
   {
+    id: 'M16', what: 'Maurer odds: the impossible disagreement is weighted in, so clean channels give NaN',
+    file: 'src/maurer/satellite.ts',
+    anchor: '    if (w0 + w1 === 0) return 0;\n',
+    replace: '',
+    owner: UNIT('clean channels for Alice and Bob'),
+  },
+  {
+    id: 'M17', what: 'differing keys reported as a key',
+    file: 'src/maurer/amplify.ts',
+    anchor: "  return keysEqual ? 'key' : 'keys-differ';",
+    replace: "  return keysEqual || true ? 'key' : 'keys-differ';",
+    owner: UNIT('the verdict state follows the facts'),
+  },
+  {
     id: 'M12', what: 'gate bite: muted text token darkened below 4.5:1',
     file: 'src/style.css',
     anchor: '--text-dim: #b3bdc8;',

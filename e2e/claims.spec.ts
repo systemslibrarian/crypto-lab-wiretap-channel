@@ -264,6 +264,16 @@ test.describe('displayed claims', () => {
     await expect(page.locator('#wy-out .verdict[data-verdict="positive"]')).toContainText('not a property of any one short code');
   });
 
+  test('Maurer with clean channels for Alice and Bob: every number is finite, and Eve errs at her own flip rate', async ({ page }) => {
+    await boot(page, 'dark');
+    await openTab(page, /Maurer/);
+    await page.locator('#mu-a').fill('0');
+    await page.locator('#mu-b').fill('0');
+    await expect(page.locator('#mu-table tr[data-n="2"] td').nth(2)).toHaveText(pct(0.18));
+    await expect(page.locator('#mu-table tr[data-n="2"] td').nth(0)).toHaveText(pct(1));
+    await expect(page.locator('#mu-odds')).not.toContainText('NaN');
+  });
+
   test('Maurer step-through: one block, every bit, and the accept rule applied as stated', async ({ page }) => {
     await boot(page, 'dark');
     await openTab(page, /Maurer/);

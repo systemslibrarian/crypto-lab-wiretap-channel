@@ -79,3 +79,11 @@ export function entropyBudget(bits: number, eveError: number, cascadeParities: n
 
 /** The range the page lets the reader choose the security parameter s from. */
 export const MARGIN_RANGE = { min: 8, max: 64, initial: 20 } as const;
+
+/** The exhibit's verdict, from the three facts that decide it; the page's data-verdict is `state`. */
+export type AmplifyState = 'abort' | 'no-key' | 'key' | 'keys-differ';
+export function amplifyState(checkPassed: boolean, keyLength: number, keysEqual: boolean): AmplifyState {
+  if (!checkPassed) return 'abort';
+  if (keyLength === 0) return 'no-key';
+  return keysEqual ? 'key' : 'keys-differ';
+}

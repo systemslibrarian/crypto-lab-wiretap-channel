@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { advantageFrom, distillationOdds, runDistillation, traceBlock, type Channels } from './satellite';
 import { reconcile, type B } from './reconcile';
-import { entropyBudget, minEntropy, outputLength, toeplitzHash, toeplitzSeed } from './amplify';
+import { amplifyState, entropyBudget, minEntropy, outputLength, toeplitzHash, toeplitzSeed } from './amplify';
 import { expectedQber, runBb84, SHOR_PRESKILL_QBER } from '../quantum/bb84';
 import { h2 } from '../wiretap/capacity';
 import { seeded } from '../testing/seeded';
@@ -71,6 +71,19 @@ describe('Maurer: advantage distillation odds', () => {
         expect(o.eveError).toBeCloseTo(bf.eveError, 12);
       }
     }
+  });
+
+  it('clean channels for Alice and Bob: the impossible disagreement contributes nothing, and Eve errs at her own flip rate', () => {
+    for (const N of [1, 2, 3, 8]) {
+      const o = distillationOdds({ epsA: 0, epsB: 0, epsE: 0.18 }, N);
+      expect(o.accept).toBe(1);
+      expect(o.bobError).toBe(0);
+      expect(Number.isFinite(o.eveError)).toBe(true);
+    }
+    // N = 2: both copies flipped (0.0324) or one flipped, a tie Eve loses half the time (0.1476).
+    expect(distillationOdds({ epsA: 0, epsB: 0, epsE: 0.18 }, 2).eveError).toBeCloseTo(0.18, 12);
+    expect(distillationOdds({ epsA: 0, epsB: 0, epsE: 0.18 }, 1).eveError).toBeCloseTo(0.18, 12);
+    expect(advantageFrom({ epsA: 0, epsB: 0, epsE: 0.18 })).toBe(1);
   });
 
   it('on the page channels Bob overtakes Eve from N = 2, although Eve hears the satellite better', () => {
@@ -160,6 +173,13 @@ describe('Reconciliation and privacy amplification', () => {
     expect(minEntropy(100, 0.25, 10)).toBeCloseTo(100 * -Math.log2(0.75) - 10, 12);
     expect(outputLength(80.7, 20)).toBe(40);
     expect(outputLength(30, 20)).toBe(0);
+  });
+
+  it('the verdict state follows the facts: a failed check aborts, no length means no key, and differing keys are never reported as a key', () => {
+    expect(amplifyState(false, 300, true)).toBe('abort');
+    expect(amplifyState(true, 0, true)).toBe('no-key');
+    expect(amplifyState(true, 300, true)).toBe('key');
+    expect(amplifyState(true, 300, false)).toBe('keys-differ');
   });
 
   it('the entropy budget adds up: start = Cascade + check + margin + key, and the key is outputLength', () => {

@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-31T10:25:05.363Z",
-  "baselineBundle": "ce35f2b66792c664e7f82546073f5d14",
+  "ranAt": "2026-12-31T11:11:19.395Z",
+  "baselineBundle": "37c1ccaf51aeedac5a060296908b0f7b",
   "restoredBundleMatches": true,
-  "killed": 15,
-  "total": 15,
+  "killed": 17,
+  "total": 17,
   "records": [
     {
       "id": "M01",
@@ -58,7 +58,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:74:3 › displayed claims › Wyner: the secrecy capacity is the difference of the two capacities, and zero when Eve hears better (5.7s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:74:3 › displayed claims › Wyner: the secrecy capacity is the difference of the two capacities, and zero when Eve hears better (5.6s)"
     },
     {
       "id": "M06",
@@ -124,7 +124,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:184:3 › displayed claims › the negative claim: Bob decodes, the design check passes, and the secret leaks through a better channel (5.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:184:3 › displayed claims › the negative claim: Bob decodes, the design check passes, and the secret leaks through a better channel (5.5s)"
     },
     {
       "id": "M13",
@@ -146,7 +146,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:211:3 › displayed claims › BB84 intercept-resend: full interception gives an error rate near f / 4 = 25%, above the Shor–Preskill threshold (5.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:211:3 › displayed claims › BB84 intercept-resend: full interception gives an error rate near f / 4 = 25%, above the Shor–Preskill threshold (5.5s)"
     },
     {
       "id": "M15",
@@ -160,6 +160,28 @@
       "evidence": "✘  1 [claims] › e2e/claims.spec.ts:246:3 › displayed claims › Wyner map: the zero region is exactly on and below the diagonal, and the sliders drive the same numbers (5.5s)"
     },
     {
+      "id": "M16",
+      "what": "Maurer odds: the impossible disagreement is weighted in, so clean channels give NaN",
+      "file": "src/maurer/satellite.ts",
+      "owner": "npx vitest run -t \"clean channels for Alice and Bob\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/maurer/maurer.test.ts > Maurer: advantage distillation odds > clean channels for Alice and Bob: the impossible disagreement contributes nothing, and Eve errs at her own flip rate"
+    },
+    {
+      "id": "M17",
+      "what": "differing keys reported as a key",
+      "file": "src/maurer/amplify.ts",
+      "owner": "npx vitest run -t \"the verdict state follows the facts\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/maurer/maurer.test.ts > Reconciliation and privacy amplification > the verdict state follows the facts: a failed check aborts, no length means no key, and differing keys are never reported as a key"
+    },
+    {
       "id": "M12",
       "what": "gate bite: muted text token darkened below 4.5:1",
       "file": "src/style.css",
@@ -168,7 +190,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:26:3 › no WCAG A/AA violations in dark theme (1.6s)"
+      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:26:3 › no WCAG A/AA violations in dark theme (1.5s)"
     }
   ]
 }

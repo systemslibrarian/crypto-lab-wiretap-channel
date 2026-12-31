@@ -1,6 +1,6 @@
 import { distillationOdds } from '../maurer/satellite';
 import { reconcile, type B } from '../maurer/reconcile';
-import { entropyBudget, MARGIN_RANGE, toeplitzHash, toeplitzSeed, type EntropyBudget } from '../maurer/amplify';
+import { amplifyState, entropyBudget, MARGIN_RANGE, toeplitzHash, toeplitzSeed, type EntropyBudget } from '../maurer/amplify';
 import { DEFAULT_RNG } from '../rng';
 import { control, evidenceRetired, h, note, numberInput, panelIntro, readNumber, verdict } from './dom';
 import { store } from './store';
@@ -94,6 +94,7 @@ export function renderAmplifyPanel(root: HTMLElement): void {
     const cascade = rec.leaked - rec.checkBits;
     const b = entropyBudget(alice.length, eveError, cascade, rec.checkBits, s);
     const ell = b.key;
+    let keysEqual = true;
     const rows = rec.passes.map((p, i) => h('tr', { 'data-pass': String(i + 1) }, h('th', { scope: 'row' }, String(i + 1)), h('td', { class: 'num' }, String(p.blockSize)), h('td', { class: 'num' }, String(p.blocks)), h('td', { class: 'num' }, String(p.mismatches))));
     const before = alice.reduce((n: number, v, i) => n + (v !== bobBefore[i] ? 1 : 0), 0);
     const parts: HTMLElement[] = [
@@ -125,6 +126,7 @@ export function renderAmplifyPanel(root: HTMLElement): void {
       const ka = toeplitzHash(seed, alice);
       const kb = toeplitzHash(seed, rec.bob);
       const same = ka.every((bit, i) => bit === kb[i]);
+      keysEqual = same;
       parts.push(
         h(
           'dl',
@@ -133,12 +135,12 @@ export function renderAmplifyPanel(root: HTMLElement): void {
           h('dt', {}, 'Bob’s key'), h('dd', {}, h('code', { 'data-field': 'kb', class: 'wrap' }, hexOf(kb))),
         ),
         same
-          ? verdict('pass', `SHARED KEY — ${ell} bits, identical for Alice and Bob, and within statistical distance 2^−${s} of a uniform key given everything Eve saw, in this model.`)
+          ? verdict('pass', `SHARED KEY — ${ell} bits, identical for Alice and Bob, and within statistical distance 2^−${s} of a uniform key given what Eve saw, by the leftover hash lemma under this page’s leakage accounting (below).`)
           : verdict('fail', 'KEYS DIFFER — reconciliation left an error the check missed.'),
       );
     }
     out.replaceChildren(...parts);
-    out.querySelector('.verdict')?.setAttribute('data-verdict', !rec.checkPassed ? 'abort' : ell === 0 ? 'no-key' : 'key');
+    out.querySelector('.verdict')?.setAttribute('data-verdict', amplifyState(rec.checkPassed, ell, keysEqual));
   }
 
   marginIn.addEventListener('input', () => {
@@ -180,6 +182,8 @@ export function renderAmplifyPanel(root: HTMLElement): void {
       h('li', {}, h('strong', {}, 'Secrecy. '), 'The key together with everything Eve saw — her own satellite bits and every public message, the hash seed included — is within statistical distance 2^−s of a uniformly random key with that same view. The leftover hash lemma gives this for an ℓ-bit Toeplitz hash when ℓ = H∞ − 2s, where H∞ is Eve’s min-entropy about the reconciled string.'),
       h('li', {}, h('strong', {}, 'Leakage. '), 'H∞ starts from Eve’s exact best guess at each kept bit and loses one bit for every parity announced, Cascade’s and the final check’s alike: a public bit can lower min-entropy by at most one bit.'),
       h('li', {}, h('strong', {}, 'Agreement is a separate promise. '), 'Before hashing, Alice announces the parities of k random subsets and Bob compares. Two different strings pass all k checks with probability 2^−k. If any differs, both abort; if too little entropy is left, no key is made.'),
+      h('li', {}, h('strong', {}, 'What this accounting leaves out. '), 'It charges one bit for each parity Alice announces — the textbook accounting for Cascade. A proof-grade bound must charge the whole adaptive transcript: Bob’s replies too, a length that varies from run to run (for example by charging its maximum), and the conditioning on the protocol not aborting. Read the distance shown as this page’s accounting, not as a certified bound.'),
+      h('li', {}, h('strong', {}, 'One key per run. '), 'Changing s re-hashes the same reconciled string. Each result is an alternative choice of key from one run, not an extra, independent key: keep one.'),
     ),
     note('caveat', 'Eve’s min-entropy here comes from her exact best per-bit guess in this model; the kept bits come from independent blocks, so the per-bit values add. A real system must also account for finite-size effects and must authenticate every public message.'),
   );

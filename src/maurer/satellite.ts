@@ -69,6 +69,9 @@ export function distillationOdds(ch: Channels, N: number): DistillationOdds {
     // P(A = a | A xor B = d) ∝ P(A = a) P(B = a xor d)
     const w0 = (1 - epsA) * (d === 0 ? 1 - epsB : epsB); // a = 0
     const w1 = epsA * (d === 0 ? epsB : 1 - epsB); // a = 1
+    // An impossible d (both of Alice's and Bob's channels clean, d = 1) has no conditional
+    // distribution. Its weight pd[d] is 0, so any finite q_d gives the same sum; 0 avoids 0 / 0.
+    if (w0 + w1 === 0) return 0;
     const pa1 = w1 / (w0 + w1);
     // A xor E = 1: E differs from A
     return (1 - pa1) * epsE + pa1 * (1 - epsE);
