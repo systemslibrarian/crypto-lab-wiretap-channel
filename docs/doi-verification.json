@@ -1,0 +1,167 @@
+{
+  "checkedUtc": "2026-12-31",
+  "scope": "Bibliographic checks for every DOI in src/reading.json: the DOI resolves in OpenAlex, and its title matches the Master Catalog row. Notes that cite a section, lemma or theorem (Wyner 1975, Ozarow–Wyner, Brassard–Salvail, Shor–Preskill) were checked against the catalog's PDF of the paper; the others rest on the OpenAlex abstract and the paper's well-known statement. No change to cryptographic code, attack exercises or research claims.",
+  "records": [
+    {
+      "doi": "10.1002/j.1538-7305.1949.tb00928.x",
+      "title": "Communication Theory of Secrecy Systems",
+      "authors": [
+        "Claude E. Shannon"
+      ],
+      "year": 1949,
+      "openalexId": "W2109394932",
+      "venue": "Bell System Technical Journal",
+      "pages": "656-715",
+      "catalogId": "TP021",
+      "catalogNote": "Title matches Master Catalog row TP021 (“Communication Theory of Secrecy Systems”); catalog DOI 10.1002/j.1538-7305.1949.tb00928.x.",
+      "abstractNote": "The note rests on the OpenAlex abstract.",
+      "citation": "Claude E. Shannon, “Communication Theory of Secrecy Systems,” Bell System Technical Journal 28(4), 1949, pp. 656–715.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1002/j.1538-7305.1949.tb00928.x",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1002/j.1538-7305.1975.tb02040.x",
+      "title": "The Wire-Tap Channel",
+      "authors": [
+        "Aaron D. Wyner"
+      ],
+      "year": 1975,
+      "openalexId": "W2043769961",
+      "venue": "Bell System Technical Journal",
+      "pages": "1355-1387",
+      "catalogId": "CL25755",
+      "catalogNote": "Title matches Master Catalog row CL25755 (“The Wire-Tap Channel”); catalog DOI 10.1002/j.1538-7305.1975.tb02040.x.",
+      "abstractNote": "The note rests on the OpenAlex abstract. The section-level details were checked against the catalog PDF.",
+      "citation": "Aaron D. Wyner, “The Wire-Tap Channel,” Bell System Technical Journal 54(8), 1975, pp. 1355–1387.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1002/j.1538-7305.1975.tb02040.x",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1109/tit.1978.1055892",
+      "title": "Broadcast channels with confidential messages",
+      "authors": [
+        "Imre Csiszár",
+        "János Körner"
+      ],
+      "year": 1978,
+      "openalexId": "W2144007657",
+      "venue": "IEEE Transactions on Information Theory",
+      "pages": "339-348",
+      "catalogId": "CL30105",
+      "catalogNote": "Title matches Master Catalog row CL30105 (“Broadcast channels with confidential messages”); catalog DOI 10.1109/tit.1978.1055892.",
+      "abstractNote": "The note rests on the OpenAlex abstract.",
+      "citation": "Imre Csiszár and János Körner, “Broadcast Channels with Confidential Messages,” IEEE Transactions on Information Theory 24(3), 1978, pp. 339–348.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/tit.1978.1055892",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/3-540-39757-4_5",
+      "title": "Wire-Tap Channel II",
+      "authors": [
+        "L.H. Ozarow",
+        "Aaron D. Wyner"
+      ],
+      "year": 2007,
+      "openalexId": "W1492657530",
+      "venue": "Springer eBooks",
+      "pages": "33-50",
+      "catalogId": "CL17212",
+      "catalogNote": "Title matches Master Catalog row CL17212 (“Wire-Tap Channel II”); catalog DOI 10.1007/3-540-39757-4_5. OpenAlex dates the Springer record 2007 (its online date); the proceedings volume, LNCS 209, is 1985, as the paper's own first page and the catalog row give.",
+      "abstractNote": "OpenAlex has no abstract for this record. The section-level details were checked against the catalog PDF.",
+      "citation": "Lawrence H. Ozarow and Aaron D. Wyner, “Wire-Tap Channel II,” Advances in Cryptology — EUROCRYPT ’84, LNCS 209, 1985, pp. 33–50.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-39757-4_5",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1109/18.256484",
+      "title": "Secret key agreement by public discussion from common information",
+      "authors": [
+        "Ueli M. Maurer"
+      ],
+      "year": 1993,
+      "openalexId": "W2106833918",
+      "venue": "IEEE Transactions on Information Theory",
+      "pages": "733-742",
+      "catalogId": "TP204",
+      "catalogNote": "Title matches Master Catalog row TP204 (“Secret Key Agreement by Public Discussion from Common Information”); catalog DOI 10.1109/18.256484.",
+      "abstractNote": "The note rests on the OpenAlex abstract.",
+      "citation": "Ueli M. Maurer, “Secret Key Agreement by Public Discussion from Common Information,” IEEE Transactions on Information Theory 39(3), 1993, pp. 733–742.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/18.256484",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/3-540-48285-7_35",
+      "title": "Secret-Key Reconciliation by Public Discussion",
+      "authors": [
+        "Gilles Brassard",
+        "Louis Salvail"
+      ],
+      "year": 2007,
+      "openalexId": "W1916886752",
+      "venue": "Springer eBooks",
+      "pages": "410-423",
+      "catalogId": "CL20234",
+      "catalogNote": "Title matches Master Catalog row CL20234 (“Secret-Key Reconciliation by Public Discussion”); catalog DOI 10.1007/3-540-48285-7_35. OpenAlex dates the Springer record 2007 (its online date); EUROCRYPT ’93 appeared in LNCS 765 in 1994, as the catalog row gives.",
+      "abstractNote": "OpenAlex has no abstract for this record. The section-level details were checked against the catalog PDF.",
+      "citation": "Gilles Brassard and Louis Salvail, “Secret-Key Reconciliation by Public Discussion,” Advances in Cryptology — EUROCRYPT ’93, LNCS 765, 1994, pp. 410–423.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-48285-7_35",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1109/18.476316",
+      "title": "Generalized privacy amplification",
+      "authors": [
+        "C. H. Bennett",
+        "Gilles Brassard",
+        "Claude Crépeau",
+        "Ueli M. Maurer"
+      ],
+      "year": 1995,
+      "openalexId": "W2154300278",
+      "venue": "IEEE Transactions on Information Theory",
+      "pages": "1915-1923",
+      "catalogId": "TP062",
+      "catalogNote": "Title matches Master Catalog row TP062 (“Generalized Privacy Amplification”); catalog DOI 10.1109/18.476316.",
+      "abstractNote": "The note rests on the OpenAlex abstract.",
+      "citation": "Charles H. Bennett, Gilles Brassard, Claude Crépeau and Ueli M. Maurer, “Generalized Privacy Amplification,” IEEE Transactions on Information Theory 41(6), 1995, pp. 1915–1923.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/18.476316",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1016/j.tcs.2014.05.025",
+      "title": "Quantum cryptography: Public key distribution and coin tossing",
+      "authors": [
+        "Charles H. Bennett",
+        "Gilles Brassard"
+      ],
+      "year": 2014,
+      "openalexId": "W2015179126",
+      "venue": "Theoretical Computer Science",
+      "pages": "7-11",
+      "catalogId": "CL21360",
+      "catalogNote": "Title matches Master Catalog row CL21360 (“Quantum Cryptography: Public Key Distribution and Coin Tossing”); catalog DOI 10.1016/j.tcs.2014.05.025. This is the 2014 Theoretical Computer Science reprint of the 1984 Bangalore paper, which has no DOI.",
+      "abstractNote": "The note rests on the OpenAlex abstract.",
+      "citation": "Charles H. Bennett and Gilles Brassard, “Quantum Cryptography: Public Key Distribution and Coin Tossing,” Theoretical Computer Science 560, 2014, pp. 7–11 (reprint of the 1984 Bangalore proceedings paper).",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1016/j.tcs.2014.05.025",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1103/PhysRevLett.85.441",
+      "title": "Simple Proof of Security of the BB84 Quantum Key Distribution Protocol",
+      "authors": [
+        "Peter W. Shor",
+        "John P. Preskill"
+      ],
+      "year": 2000,
+      "openalexId": "W2071764857",
+      "venue": "Physical Review Letters",
+      "pages": "441-444",
+      "catalogId": "ARX-quant-ph-0003004v2",
+      "catalogNote": "Title matches Master Catalog row ARX-quant-ph-0003004v2 (“Simple Proof of Security of the BB84 Quantum Key Distribution Protocol”); catalog DOI 10.1103/PhysRevLett.85.441.",
+      "abstractNote": "The note rests on the OpenAlex abstract. The section-level details were checked against the catalog PDF.",
+      "citation": "Peter W. Shor and John Preskill, “Simple Proof of Security of the BB84 Quantum Key Distribution Protocol,” Physical Review Letters 85(2), 2000, pp. 441–444.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1103/PhysRevLett.85.441",
+      "checkedUtc": "2026-12-31"
+    }
+  ]
+}

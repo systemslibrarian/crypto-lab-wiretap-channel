@@ -1,0 +1,369 @@
+{
+ "about": "Shared browser/Python fixtures: the game each byte string draws. src/challenge/fixtures.test.ts and python/tests/test_kit.py both check every case.",
+ "cases": [
+  {
+   "code": "plain",
+   "bytes": "894c02400030cef4e6e444d74099694be9c1ce341b4c900e3b5435b8769fcf94265cf281128ead9869841da385384110c84e0dbeb660dbdc5f3718f8bd5f258d",
+   "secret": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   "sent": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   "view": [
+    null,
+    null,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "code": "plain",
+   "bytes": "061dc429f7d4ec20ed176f7e06c418b68c43613dd3c3adb645067ae95fef67d52a107cd9295fa1c6eca1613239888b087a634936e7e368e5dd4af4b07c64b6c8",
+   "secret": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1
+   ],
+   "sent": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1
+   ],
+   "view": [
+    null,
+    null,
+    0,
+    null,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "code": "plain",
+   "bytes": "45c9eee4895876788f082e5ed64a61506e407d9ac53cd6a90f69cc10661f086238cf602bdc4885268c867ab47c6ac866731c1e85d8306d9730beed56b1ab0954",
+   "secret": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1
+   ],
+   "sent": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1
+   ],
+   "view": [
+    null,
+    0,
+    0,
+    0,
+    1,
+    0,
+    null,
+    1
+   ]
+  },
+  {
+   "code": "plain",
+   "bytes": "666291a821801fb597c85754d1d3749849a0748a501ff37c0794d528b843023bea3914a08cb3c883f2b76b906fd854bf67807596935bc91e62ae964de9dc78c0",
+   "secret": [
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   "sent": [
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   "view": [
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "code": "parity",
+   "bytes": "5b67c99287782ed48a607bdcc1f1dd03e2841e7340543e9ce10768b0a084064445b86d8ef7f27096b23f4f8c4d62917c5155eb4b215fa061dab1839e98dff279",
+   "secret": [
+    1
+   ],
+   "sent": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "view": [
+    null,
+    0,
+    0,
+    0,
+    0,
+    null,
+    0,
+    0
+   ]
+  },
+  {
+   "code": "parity",
+   "bytes": "33c895c0942d864b5bf9a89d8c10dcf6dd234abd3a2249d303a07affeb10d1cf2ae693ecc9daaae27c40ed6e2b45a8e825dbdaeb8ae985a4ecbf727ae11dfeef",
+   "secret": [
+    1
+   ],
+   "sent": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   "view": [
+    null,
+    0,
+    1,
+    null,
+    null,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "code": "parity",
+   "bytes": "fedfe9eb3a7d31cfc2b87c74f8eb6453a5ab49f9d1dfc142f02807e493118f45de05e8de4802badfcf163341289c869cb768871b708a482942d354c4053e7449",
+   "secret": [
+    0
+   ],
+   "sent": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "view": [
+    1,
+    null,
+    0,
+    null,
+    0,
+    0,
+    null,
+    null
+   ]
+  },
+  {
+   "code": "parity",
+   "bytes": "9dfe5349243048d25b07b43ef808b63dcd12bb042d6c1304686edd045928e33898f16959b0f67c4d98c03c124d8a86e0f3f0eb15d13a4957b0f2620c4a8c6547",
+   "secret": [
+    0
+   ],
+   "sent": [
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "view": [
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    null
+   ]
+  },
+  {
+   "code": "rm13",
+   "bytes": "6d407bc748c1aff475c9fe96b3d4167a998e8767d1dbda09f7aca0759d74dd36d84b65606519a17e79e4462e0b3c67f45791a5e570558369ee62332c8d018564",
+   "secret": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "sent": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "view": [
+    1,
+    0,
+    1,
+    null,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "code": "rm13",
+   "bytes": "ac81919b93463f39980e8d01a55892f2b1d536d9c7c02cca48d6779b8d3a917452851469f46f64057fdde32f7d87b2ae1be95879207f31e79d6b9d39ad9fd75d",
+   "secret": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "sent": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   "view": [
+    1,
+    0,
+    1,
+    0,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  {
+   "code": "rm13",
+   "bytes": "4551fee7a5349af281f2cc5bfdc92aa2248c10d914507351144fadfb084a18aaa268fdc15549ff80f450cb8db3f9904bb197c7b3767e7e56f9e2f2635b4d977f",
+   "secret": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "sent": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "view": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "code": "rm13",
+   "bytes": "1219798ac188b3de3e9c94ebd7715f69125c70dc12e8dcf8a090d4d1ef715f4dbdd694232007859c338d55f2e056be9c46608b3fb2505bab3ba40347838279c5",
+   "secret": [
+    1,
+    0,
+    1,
+    0
+   ],
+   "sent": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "view": [
+    0,
+    null,
+    null,
+    1,
+    null,
+    1,
+    null,
+    0
+   ]
+  }
+ ]
+}

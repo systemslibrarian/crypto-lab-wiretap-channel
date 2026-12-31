@@ -1,0 +1,141 @@
+{
+  "ranAt": "2026-12-31T09:23:18.254Z",
+  "baselineBundle": "141849c3d5a1bedbe7be63ee922fbfcb",
+  "restoredBundleMatches": true,
+  "killed": 12,
+  "total": 12,
+  "records": [
+    {
+      "id": "M01",
+      "what": "a short key treated as uniform: the 4-key scheme spreads over all 8 keys",
+      "file": "src/shannon/otp.ts",
+      "owner": "npx vitest run -t \"a 4-key space \\\\(\\\\|K\\\\| < \\\\|M\\\\|\\\\) is not perfectly secret\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/shannon/otp.test.ts > Shannon: exact secrecy tables > a 4-key space (|K| < |M|) is not perfectly secret: each ciphertext rules out half the messages"
+    },
+    {
+      "id": "M02",
+      "what": "leakage miscounted: the rank of G restricted to E taken one too small",
+      "file": "src/wiretap/codes.ts",
+      "owner": "npx vitest run -t \"leakage = \\\\|E\\\\| - rank\\\\(G_E\\\\) matches a direct mutual-information count\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/wiretap/codes.test.ts > Coset codes: encode, decode and leakage > leakage = |E| - rank(G_E) matches a direct mutual-information count for every pattern of every code"
+    },
+    {
+      "id": "M03",
+      "what": "the encoder drops its randomness: every secret is sent as one fixed word",
+      "file": "src/wiretap/codes.ts",
+      "owner": "npx vitest run -t \"the encoder reaches every word of the coset\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/wiretap/codes.test.ts > Coset codes: encode, decode and leakage > the encoder reaches every word of the coset, each from exactly one choice of random bits"
+    },
+    {
+      "id": "M04",
+      "what": "erasure secrecy capacity no longer clamped at zero when Eve hears better",
+      "file": "src/wiretap/capacity.ts",
+      "owner": "npx vitest run -t \"erasure channels: Cs = epsE - epsB when Eve erases more, else 0\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/wiretap/codes.test.ts > Capacities (asymptotic) > erasure channels: Cs = epsE - epsB when Eve erases more, else 0"
+    },
+    {
+      "id": "M05",
+      "what": "flip secrecy capacity with the channels swapped (shown on the page)",
+      "file": "src/wiretap/capacity.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"Wyner: the secrecy capacity is the difference of the two capacities\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:74:3 › displayed claims › Wyner: the secrecy capacity is the difference of the two capacities, and zero when Eve hears better (5.5s)"
+    },
+    {
+      "id": "M06",
+      "what": "Eve’s decoder picks the less likely value: the simulated Eve is no longer the best Eve",
+      "file": "src/maurer/satellite.ts",
+      "owner": "npx vitest run -t \"a seeded run lands inside the 95% interval of the exact odds\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/maurer/maurer.test.ts > Maurer: advantage distillation odds > a seeded run lands inside the 95% interval of the exact odds"
+    },
+    {
+      "id": "M07",
+      "what": "Cascade’s binary search announces parities without charging them to the key",
+      "file": "src/maurer/reconcile.ts",
+      "owner": "npx vitest run -t \"Cascade passes remove the differences and count every announced parity\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/maurer/maurer.test.ts > Reconciliation and privacy amplification > Cascade passes remove the differences and count every announced parity"
+    },
+    {
+      "id": "M08",
+      "what": "privacy amplification drops the security margin of 2 × 20 bits",
+      "file": "src/maurer/amplify.ts",
+      "owner": "npx vitest run -t \"min-entropy and output length follow the stated formulas\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/maurer/maurer.test.ts > Reconciliation and privacy amplification > min-entropy and output length follow the stated formulas"
+    },
+    {
+      "id": "M09",
+      "what": "BB84: Eve’s measurement leaves the photon as Alice sent it (no disturbance)",
+      "file": "src/quantum/bb84.ts",
+      "owner": "npx vitest run -t \"intercept-resend on every photon: the error rate is near 1/4\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/maurer/maurer.test.ts > BB84 statistics (simulated, labelled as such on the page) > intercept-resend on every photon: the error rate is near 1/4"
+    },
+    {
+      "id": "M10",
+      "what": "negative-claim statement removed from the fixture (§4.1d bite, assertion 3)",
+      "file": "src/ui/limitsPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: Bob decodes, the design check passes\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:184:3 › displayed claims › the negative claim: Bob decodes, the design check passes, and the secret leaks through a better channel (5.6s)"
+    },
+    {
+      "id": "M11",
+      "what": "a check inside the fixture broken: the design check judged at the real channel (§4.1d bite, assertion 2)",
+      "file": "src/wiretap/assumption.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: Bob decodes, the design check passes\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:184:3 › displayed claims › the negative claim: Bob decodes, the design check passes, and the secret leaks through a better channel (5.5s)"
+    },
+    {
+      "id": "M12",
+      "what": "gate bite: muted text token darkened below 4.5:1",
+      "file": "src/style.css",
+      "owner": "npx playwright test --project=a11y --retries=0 -g \"dark theme$\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:26:3 › no WCAG A/AA violations in dark theme (1.5s)"
+    }
+  ]
+}

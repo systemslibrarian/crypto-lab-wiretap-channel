@@ -1,0 +1,74 @@
+[
+  {
+    "label": "Origin of perfect secrecy",
+    "citation": "Claude E. Shannon, “Communication Theory of Secrecy Systems,” Bell System Technical Journal 28(4), 1949, pp. 656–715.",
+    "doi": "10.1002/j.1538-7305.1949.tb00928.x",
+    "catalogId": "TP021",
+    "checkedUtc": "2026-12-31",
+    "note": "Shannon: perfect secrecy: Defines perfect secrecy as a posterior equal to the prior for every cryptogram, and proves that it needs at least as many keys as messages. The exhibit’s eight-message table is a small instance: a uniform 3-bit key passes, and a shorter or biased key fails."
+  },
+  {
+    "label": "Origin of the wire-tap channel",
+    "citation": "Aaron D. Wyner, “The Wire-Tap Channel,” Bell System Technical Journal 54(8), 1975, pp. 1355–1387.",
+    "doi": "10.1002/j.1538-7305.1975.tb02040.x",
+    "catalogId": "CL25755",
+    "checkedUtc": "2026-12-31",
+    "note": "Wyner: the noisier channel: Introduces the wire-tap channel: Eve sees Bob’s channel output through a second noisy channel, and the code books are public. Theorem 3 gives a secrecy capacity Cs greater than zero in nearly every case. The paper’s opening example, a clean line to Bob and a binary symmetric line to Eve with flip probability p0, has Cs = h(p0): the exhibit’s flip curve with Bob’s noise set to 0. Challenge: The wire-tap model the game plays: the coding matrix is public, the encoder adds randomness, and Eve’s only handicap is the noise on her line."
+  },
+  {
+    "label": "Secrecy capacity of broadcast channels",
+    "citation": "Imre Csiszár and János Körner, “Broadcast Channels with Confidential Messages,” IEEE Transactions on Information Theory 24(3), 1978, pp. 339–348.",
+    "doi": "10.1109/tit.1978.1055892",
+    "catalogId": "CL30105",
+    "checkedUtc": "2026-12-31",
+    "note": "Wyner: the noisier channel: Generalizes Wyner to two channels with a common input, giving the secrecy capacity of a broadcast channel. For the binary erasure and flip channels the exhibit plots, with Eve’s channel the noisier one, that capacity is the difference of the two channel capacities; when Eve’s channel is the better one it is zero."
+  },
+  {
+    "label": "Coset coding against a chosen-position eavesdropper",
+    "citation": "Lawrence H. Ozarow and Aaron D. Wyner, “Wire-Tap Channel II,” Advances in Cryptology — EUROCRYPT ’84, LNCS 209, 1985, pp. 33–50.",
+    "doi": "10.1007/3-540-39757-4_5",
+    "catalogId": "CL17212",
+    "checkedUtc": "2026-12-31",
+    "note": "Coset codes: Eve chooses which μ of the N sent bits she reads, and the encoder sends a random member of the coset of a group code that carries the data. Section 4 works the example this exhibit uses: 4 data bits in 8 with the self-dual length-8 Hamming code, whose code and dual both have minimum weight 4, so by Lemma 4.1 any 3 positions tell Eve nothing. Challenge: Section 4 shows that, given the data and the positions Eve reads, the bits she does not read are the solutions of a linear system, all equally likely. Counting them gives Eve’s remaining uncertainty; the Challenge’s predicted success rates use the same count, written as |E| − rank(G_E) bits learned."
+  },
+  {
+    "label": "Key agreement from shared noise",
+    "citation": "Ueli M. Maurer, “Secret Key Agreement by Public Discussion from Common Information,” IEEE Transactions on Information Theory 39(3), 1993, pp. 733–742.",
+    "doi": "10.1109/18.256484",
+    "catalogId": "TP204",
+    "checkedUtc": "2026-12-31",
+    "note": "Maurer: a key from shared noise: Shows that two parties can agree on a secret key by public discussion even when the enemy’s channel from a common binary source is better than both of theirs. The exhibit runs the repetition-code protocol on such a source and computes, exactly, when Bob’s error rate falls below Eve’s."
+  },
+  {
+    "label": "Information reconciliation (Cascade)",
+    "citation": "Gilles Brassard and Louis Salvail, “Secret-Key Reconciliation by Public Discussion,” Advances in Cryptology — EUROCRYPT ’93, LNCS 765, 1994, pp. 410–423.",
+    "doi": "10.1007/3-540-48285-7_35",
+    "catalogId": "CL20234",
+    "checkedUtc": "2026-12-31",
+    "note": "Reconcile and amplify: Section 7.1 describes Cascade: Alice sends the parity of each block, Bob finds one error in each block that disagrees by binary search, and from the second pass on the positions are shuffled at random and the blocks doubled, so that each correction exposes an error in an earlier pass. Every parity sent is public, so the exhibit subtracts each one from what remains secret."
+  },
+  {
+    "label": "Privacy amplification",
+    "citation": "Charles H. Bennett, Gilles Brassard, Claude Crépeau and Ueli M. Maurer, “Generalized Privacy Amplification,” IEEE Transactions on Information Theory 41(6), 1995, pp. 1915–1923.",
+    "doi": "10.1109/18.476316",
+    "catalogId": "TP062",
+    "checkedUtc": "2026-12-31",
+    "note": "Reconcile and amplify: Privacy amplification by universal hashing: a hash chosen at random and announced in public turns a string Eve knows partly into a shorter one she knows almost nothing about. The theorem is stated in collision entropy, which is never smaller than the min-entropy the exhibit charges, so the exhibit’s key length is the more cautious one."
+  },
+  {
+    "label": "Origin of quantum key distribution (BB84)",
+    "citation": "Charles H. Bennett and Gilles Brassard, “Quantum Cryptography: Public Key Distribution and Coin Tossing,” Theoretical Computer Science 560, 2014, pp. 7–11 (reprint of the 1984 Bangalore proceedings paper).",
+    "doi": "10.1016/j.tcs.2014.05.025",
+    "catalogId": "CL21360",
+    "checkedUtc": "2026-12-31",
+    "note": "What each guarantee rests on: Quantum key distribution with polarized photons: an eavesdropper who measures disturbs the transmission and can be detected. The exhibit simulates only the intercept-resend attack, which disturbs a quarter of the sifted bits Eve touches."
+  },
+  {
+    "label": "Security proof for BB84",
+    "citation": "Peter W. Shor and John Preskill, “Simple Proof of Security of the BB84 Quantum Key Distribution Protocol,” Physical Review Letters 85(2), 2000, pp. 441–444.",
+    "doi": "10.1103/PhysRevLett.85.441",
+    "catalogId": "ARX-quant-ph-0003004v2",
+    "checkedUtc": "2026-12-31",
+    "note": "What each guarantee rests on: Proves BB84 secure using Calderbank–Shor–Steane codes, without quantum computation by the users. The proof gives a key when the bit and phase error rates are both below 11%, which is the tolerance this exhibit uses."
+  }
+]
